@@ -30,5 +30,11 @@ public class MainController {
         double area = Triangle.areaCalc(aside, bside, cside);
 
         areaField.setText(Double.toString(area));
+
+        String line = makeLine(aside,bside,cside,area);
+        Storage.WriteFile(line);
+    }
+    String makeLine(double aside,double bside,double cside,double area){
+        return aside + ":" + bside + ":" + cside + ":" + area + "\n";
     }
 }
